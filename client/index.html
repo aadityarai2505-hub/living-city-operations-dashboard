@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f7">
+  <title>The Living City | City operations</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Living City home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 27V15l8-5v17M15 27V8l9-5v24M24 27V15l8 4v8M5 30l15 8 15-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <span><strong>Living City</strong><small>OPERATIONS</small></span>
+    </a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a href="#overview" class="nav-link active" data-section="overview"><span data-icon="grid"></span>Overview</a>
+      <a href="#districts" class="nav-link" data-section="districts"><span data-icon="layers"></span>Districts</a>
+      <a href="#activity" class="nav-link" data-section="activity"><span data-icon="activity"></span>Activity</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="system-icon" data-icon="radio"></div>
+      <div><strong>Simulation</strong><small id="side-status">Connecting</small></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="breadcrumb"><span data-icon="building"></span><span>City operations</span><span class="crumb-divider">/</span><strong>Overview</strong></div>
+      <div class="top-status"><span class="status-dot" id="status-dot"></span><span id="connection-status">Connecting</span><span class="top-divider"></span><time id="clock"></time></div>
+    </header>
+    <div class="content">
+      <section id="overview" class="overview">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> CITY CONTROL CENTER</div><h1>City overview</h1><p>Monitor city conditions and manage districts in real time.</p></div>
+          <div class="refresh-note"><span data-icon="refresh"></span> Updates every 2s</div>
+        </div>
+        <div id="connection-banner" class="banner danger" role="alert" hidden></div>
+        <div id="event-banner" class="banner warning" role="alert" hidden></div>
+        <div id="feedback" class="banner feedback" role="status" hidden></div>
+        <div id="loading" class="loading">Connecting to the city simulation…</div>
+        <div id="overview-grid" class="overview-grid" hidden>
+          <section class="map-panel" aria-labelledby="map-title">
+            <div class="map-heading"><div><div class="map-kicker"><span class="live-dot"></span> LIVE CITY MAP</div><h2 id="map-title">District map</h2></div><span class="map-tag">ISOMETRIC VIEW</span></div>
+            <div id="city-map" class="city-map"></div>
+            <div class="map-footer"><span><i class="map-key"></i> Select a district to inspect</span><span>04 districts</span></div>
+          </section>
+          <section class="pulse-panel panel" aria-labelledby="pulse-title">
+            <div class="panel-heading"><div><div class="section-kicker">CITY METRICS</div><h2 id="pulse-title">City pulse</h2></div><span class="heading-icon" data-icon="activity"></span></div>
+            <div id="pulse"></div>
+            <div class="level-legend" aria-label="Metric level ranges">
+              <span><i class="low"></i>Low 0–39</span><span><i class="medium"></i>Med 40–69</span><span><i class="high"></i>High 70–100</span>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="districts" class="section" hidden>
+        <div class="section-heading"><div><div class="section-kicker">DISTRICT OPERATIONS</div><h2>District monitor</h2></div>
+          <label class="filter"><span data-icon="filter"></span><select id="filter"><option value="all">All districts</option><option value="events">Active events</option><option value="off">Power off</option></select></label>
+        </div>
+        <div id="district-cards" class="district-grid"></div>
+        <p id="filter-empty" class="empty" hidden>No districts match this filter.</p>
+      </section>
+      <section id="activity" class="section" hidden>
+        <div class="section-heading"><div><div class="section-kicker">CITY INTELLIGENCE</div><h2>Trends & activity</h2></div></div>
+        <div class="bottom-grid">
+          <section class="panel trend-panel"><div class="panel-heading"><div><h3>City happiness</h3><p>Recent simulation readings</p></div><span class="heading-icon" data-icon="chart"></span></div><div id="chart"></div></section>
+          <section class="panel log-panel"><div class="panel-heading"><div><h3>Event log</h3><p>Latest city activity</p></div><span class="heading-icon" data-icon="list"></span></div><div id="event-log" class="event-log"></div></section>
+        </div>
+      </section>
+      <footer>Living City <span>·</span> Simulation operations</footer>
+    </div>
+  </main>
+  <dialog id="detail">
+    <div class="dialog-top"><span class="section-kicker">DISTRICT INSPECTOR</span><button id="close-detail" class="icon-button" aria-label="Close district details" data-icon="close"></button></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

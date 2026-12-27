@@ -1,0 +1,9 @@
+{
+  "name": "living-city-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node dev-server.js",
+    "test": "node --test"
+  }
+}
