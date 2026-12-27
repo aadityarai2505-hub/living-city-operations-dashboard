@@ -28,8 +28,8 @@ const metrics = [['traffic','Traffic','traffic'],['power','Power','power'],['pol
 const districtIcons = { residential: 'home', commercial: 'commercial', industrial: 'industrial', green: 'green' };
 const districtColors = { residential: ['#e2f1ec','#277b64'], commercial: ['#e2ecf9','#426eaa'], industrial: ['#f9ebdc','#a26930'], green: ['#e9f1dc','#648132'] };
 const actions = [
-  ['add_bus','Bus','bus','Add bus route'],
-  ['plant_trees','Trees','green','Plant trees'],
+  ['add_bus','Add bus','bus','Add bus route'],
+  ['plant_trees','Plant trees','green','Plant trees'],
   ['toggle_power','Power','power','Toggle power']
 ];
 const eventName = type => ({ TRAFFIC_JAM: 'Traffic jam', POWER_OUTAGE: 'Power outage' }[type] || type);
